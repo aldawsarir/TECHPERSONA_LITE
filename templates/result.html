@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <h1>مرحبًا {{ username }}!</h1>
+    <style>
+        body {
+            font-family: "Tahoma", sans-serif;
+            background-color: #f5f5f5;
+            direction: rtl;
+            text-align: right;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .persona-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4a6cf7;
+        }
+        .section-title {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        a {
+            color: #4a6cf7;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>نتيجة شخصيتك التقنية</h1>
+
+    <p class="persona-name">{{ persona.title_ar }} ({{ persona.name }})</p>
+
+    <p><span class="section-title">وصف الشخصية:</span><br>
+        {{ persona.description }}
+    </p>
+
+    <p><span class="section-title">مسار دراسي مقترح:</span><br>
+        {{ persona.study_path }}
+    </p>
+
+    <p><span class="section-title">مسار وظيفي مناسب:</span><br>
+        {{ persona.career_path }}
+    </p>
+
+    <p><span class="section-title">المهارات الأساسية المطلوبة:</span><br>
+        {{ persona.skills }}
+    </p>
+
+    <p><span class="section-title">رسالة تحفيزية:</span><br>
+        {{ persona.motivation }}
+    </p>
+
+    <a class="back-link" href="/">العودة للاختبار مرة أخرى</a>
+</div>
+</body>
+</html>
