@@ -2,107 +2,80 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>TechPersona Lite - اكتشفي شخصيتك التقنية</title>
+    <title>TechPersona Lite - الاختبار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <style>
-        body {
-            font-family: "Tahoma", sans-serif;
-            background-color: #f5f5f5;
-            direction: rtl;
-            text-align: right;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 700px;
-            margin: 40px auto;
-            background: #ffffff;
-            padding: 25px 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.08);
-        }
-        h1, h2 {
-            color: #333;
-        }
-        .question {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-        select {
-            width: 100%;
-            padding: 8px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-        }
-        button {
-            background-color: #4a6cf7;
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        button:hover {
-            background-color: #3b57c4;
-        }
+        body { padding: 40px 20px; }
+        .container { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
     </style>
 </head>
 <body>
-<div class="container">
-    <h1>TechPersona Lite</h1>
-    <h2>اكتشفي شخصيتك التقنية والمسار المناسب لكِ</h2>
-    <p>أجيبي عن الأسئلة التالية باختيار الإجابة الأقرب لميولك:</p>
-
-    <form method="POST" action="/result">
-        <div class="question">
-            <label for="q1">1. ما نوع المهام التي تستمتعين بها أكثر؟</label>
-            <select name="q1" id="q1" required>
-                <option value="">-- اختاري إجابة --</option>
-                <option value="debugging">اكتشاف الأخطاء وحل المشكلات التقنية المعقدة</option>
-                <option value="data">تحليل البيانات واستخراج الأنماط</option>
-                <option value="uiux">تصميم واجهات وتجربة المستخدم</option>
-                <option value="planning">تخطيط وتصميم هيكل النظام أو المشروع</option>
-            </select>
+    <div class="bg-shape s1"></div>
+    <div class="bg-shape s2"></div>
+    <div class="bg-shape s3"></div>
+    <div class="bg-shape s4"></div>
+    <div class="bg-shape s5"></div>
+    <div class="bg-shape star">✦</div>
+    <div class="bg-shape dots">• • •</div>
+    <div class="container">
+        <div class="card">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" style="width:500px; height:500px; object-fit:contain; display:block; margin:0 auto 20px;">
+            <div class="badge">🔍 اختبار الشخصية التقنية</div>
+            <h1>TechPersona Lite ✨</h1>
+            <h2>اكتشفي شخصيتك التقنية والمسار المناسب لكِ</h2>
+            <p style="margin-top:6px;">أجيبي عن الأسئلة التالية باختيار الإجابة الأقرب لميولك 💜</p>
+            <div class="divider"></div>
+            <form method="POST" action="/result">
+                <div class="question" style="border-right:6px solid #A855F7;">
+                    <label for="q1">💻 1. ما نوع المهام التي تستمتعين بها أكثر؟</label>
+                    <select name="q1" id="q1" required>
+                        <option value="">-- اختاري إجابة --</option>
+                        <option value="debugging">اكتشاف الأخطاء وحل المشكلات التقنية المعقدة</option>
+                        <option value="data">تحليل البيانات واستخراج الأنماط</option>
+                        <option value="uiux">تصميم واجهات وتجربة المستخدم</option>
+                        <option value="planning">تخطيط وتصميم هيكل النظام أو المشروع</option>
+                    </select>
+                </div>
+                <div class="question" style="border-right:6px solid #EC4899;">
+                    <label for="q2">🧠 2. كيف تصفين أسلوب تفكيرك غالبًا؟</label>
+                    <select name="q2" id="q2" required>
+                        <option value="">-- اختاري إجابة --</option>
+                        <option value="logical">منطقي وتحليلي</option>
+                        <option value="creative">إبداعي ويبحث عن أفكار جديدة</option>
+                        <option value="exploratory">استكشافي وتجريبي</option>
+                        <option value="systemic">نظامي ويركز على الصورة الكاملة</option>
+                    </select>
+                </div>
+                <div class="question" style="border-right:6px solid #38BDF8;">
+                    <label for="q3">🤝 3. ما هي طريقة العمل التي تفضلينها؟</label>
+                    <select name="q3" id="q3" required>
+                        <option value="">-- اختاري إجابة --</option>
+                        <option value="alone">العمل الفردي بتركيز عميق</option>
+                        <option value="team">العمل ضمن فريق وتبادل الأفكار</option>
+                        <option value="mixed">مزيج بين العمل الفردي والعمل الجماعي</option>
+                    </select>
+                </div>
+                <div class="question" style="border-right:6px solid #34D399;">
+                    <label for="q4">🌟 4. ما الذي يجذبك أكثر في مشاريع التقنية؟</label>
+                    <select name="q4" id="q4" required>
+                        <option value="">-- اختاري إجابة --</option>
+                        <option value="security">حماية الأنظمة واكتشاف الثغرات</option>
+                        <option value="insights">استخراج معلومات وقرارات من البيانات</option>
+                        <option value="experience">تجربة المستخدم وكيف يشعر أثناء استخدام المنتج</option>
+                        <option value="structure">بنية النظام وكيفية ترابط الأجزاء معًا</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">🚀 عرض النتيجة</button>
+            </form>
+            <div class="color-dots">
+                <span style="background:#A855F7;"></span>
+                <span style="background:#EC4899;"></span>
+                <span style="background:#38BDF8;"></span>
+                <span style="background:#34D399;"></span>
+                <span style="background:#FACC15;"></span>
+            </div>
         </div>
-
-        <div class="question">
-            <label for="q2">2. كيف تصفين أسلوب تفكيرك غالبًا؟</label>
-            <select name="q2" id="q2" required>
-                <option value="">-- اختاري إجابة --</option>
-                <option value="logical">منطقي وتحليلي</option>
-                <option value="creative">إبداعي ويبحث عن أفكار جديدة</option>
-                <option value="exploratory">استكشافي وتجريبي</option>
-                <option value="systemic">نظامي ويركز على الصورة الكاملة</option>
-            </select>
-        </div>
-
-        <div class="question">
-            <label for="q3">3. ما هي طريقة العمل التي تفضلينها؟</label>
-            <select name="q3" id="q3" required>
-                <option value="">-- اختاري إجابة --</option>
-                <option value="alone">العمل الفردي بتركيز عميق</option>
-                <option value="team">العمل ضمن فريق وتبادل الأفكار</option>
-                <option value="mixed">مزيج بين العمل الفردي والعمل الجماعي</option>
-            </select>
-        </div>
-
-        <div class="question">
-            <label for="q4">4. ما الذي يجذبك أكثر في مشاريع التقنية؟</label>
-            <select name="q4" id="q4" required>
-                <option value="">-- اختاري إجابة --</option>
-                <option value="security">حماية الأنظمة واكتشاف الثغرات</option>
-                <option value="insights">استخراج معلومات وقرارات من البيانات</option>
-                <option value="experience">تجربة المستخدم وكيف يشعر أثناء استخدام المنتج</option>
-                <option value="structure">بنية النظام وكيفية ترابط الأجزاء معًا</option>
-            </select>
-        </div>
-
-        <button type="submit">عرض النتيجة</button>
-    </form>
-</div>
+    </div>
 </body>
 </html>

@@ -1,69 +1,195 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>TechPersona Lite - الصفحة الرئيسية</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: "Tahoma", sans-serif;
-            background: linear-gradient(to bottom right, #e0e7ff, #f0f4ff);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            direction: rtl;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechPersona Lite 👑</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--purple:#A855F7;--pink:#EC4899;--blue:#38BDF8;--green:#34D399;--yellow:#FACC15;--cream:#F9F7F4;--black:#111111;--white:#ffffff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Tajawal',sans-serif;background-color:var(--cream);color:var(--black);overflow-x:hidden;}
 
-        .container {
-            text-align: center;
-            background-color: #ffffff;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            max-width: 600px;
-        }
+  /* SIDEBAR */
+  .sidebar{position:fixed;top:0;right:0;width:270px;height:100vh;background:var(--white);border-left:3px solid var(--black);box-shadow:-6px 0 0 var(--black);z-index:200;display:flex;flex-direction:column;padding:32px 20px;gap:12px;transform:translateX(100%);transition:transform 0.3s cubic-bezier(.34,1.56,.64,1);}
+  .sidebar.open{transform:translateX(0);}
+  .sidebar-logo{font-size:1.2rem;font-weight:900;margin-bottom:16px;padding-bottom:16px;border-bottom:3px solid var(--black);display:flex;align-items:center;gap:8px;}
+  .sidebar-logo span{background:var(--purple);color:var(--white);border:2px solid var(--black);border-radius:8px;padding:2px 10px;font-size:0.8rem;}
+  .sidebar-link{display:flex;align-items:center;gap:10px;padding:12px 18px;font-size:1rem;font-weight:900;color:var(--black);text-decoration:none;border:3px solid var(--black);border-radius:14px;background:var(--cream);box-shadow:4px 4px 0 var(--black);transition:transform 0.1s,box-shadow 0.1s;}
+  .sidebar-link:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black);}
+  .sidebar-link.quiz{background:var(--purple);color:var(--white);}
+  .sidebar-link.login{background:var(--yellow);color:var(--black);}
+  .sidebar-link.reg{background:var(--green);color:var(--black);}
+  .sidebar-link.logout{background:var(--pink);color:var(--white);}
+  .sidebar-divider{height:3px;border-radius:2px;margin:6px 0;background:repeating-linear-gradient(90deg,var(--purple) 0,var(--purple) 12px,var(--pink) 12px,var(--pink) 24px,var(--blue) 24px,var(--blue) 36px,var(--green) 36px,var(--green) 48px,var(--yellow) 48px,var(--yellow) 60px);}
+  .sidebar-close{position:absolute;top:14px;left:14px;background:var(--black);color:var(--white);border:none;border-radius:50%;width:34px;height:34px;font-size:1.1rem;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:900;}
+  .user-tag{text-align:center;font-size:0.9rem;font-weight:700;color:#666;margin:4px 0;padding:8px;background:var(--cream);border-radius:10px;border:2px solid #ddd;}
 
-        h1 {
-            font-size: 48px;
-            color: #4a6cf7;
-            margin-bottom: 20px;
-        }
+  /* HAMBURGER */
+  .hamburger{position:fixed;top:20px;right:20px;z-index:300;background:var(--white);border:3px solid var(--black);border-radius:12px;box-shadow:4px 4px 0 var(--black);width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:transform 0.1s;}
+  .hamburger:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black);}
+  .hamburger span{width:24px;height:3px;background:var(--black);border-radius:2px;display:block;}
 
-        p {
-            font-size: 18px;
-            color: #333;
-            margin-bottom: 30px;
-        }
+  /* OVERLAY */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:150;display:none;}
+  .overlay.show{display:block;}
 
-        a.button {
-            display: inline-block;
-            background-color: #4a6cf7;
-            color: white;
-            padding: 12px 25px;
-            font-size: 18px;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: background-color 0.3s ease;
-        }
+  /* HERO */
+  .hero{min-height:100vh;background:var(--purple);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;width:400px;height:400px;background:var(--pink);border-radius:50%;top:-100px;left:-100px;opacity:0.3;}
+  .hero::after{content:'';position:absolute;width:300px;height:300px;background:var(--yellow);border-radius:50%;bottom:-80px;right:-80px;opacity:0.3;}
+  .hero-badge{background:var(--yellow);color:var(--black);border:3px solid var(--black);border-radius:50px;padding:10px 28px;font-size:1rem;font-weight:900;display:inline-block;margin-bottom:30px;box-shadow:4px 4px 0 var(--black);animation:pop 0.6s ease;}
+  .hero h1{font-size:clamp(2.5rem,8vw,5rem);font-weight:900;color:white;line-height:1.1;text-shadow:4px 4px 0 var(--black);margin-bottom:20px;animation:slideUp 0.7s ease;}
+  .hero p{font-size:1.2rem;color:white;max-width:600px;line-height:1.8;margin-bottom:40px;animation:slideUp 0.9s ease;}
+  .hero-btn{background:var(--green);color:var(--black);border:3px solid var(--black);border-radius:50px;padding:16px 40px;font-size:1.1rem;font-weight:900;font-family:'Tajawal',sans-serif;cursor:pointer;box-shadow:5px 5px 0 var(--black);transition:transform 0.1s,box-shadow 0.1s;text-decoration:none;display:inline-block;}
+  .hero-btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--black);}
 
-        a.button:hover {
-            background-color: #3b57c4;
-        }
-    </style>
+  .shape{position:absolute;border:3px solid var(--black);animation:float 4s ease-in-out infinite;z-index:0;}
+  .shape-star{font-size:2.5rem;top:10%;right:10%;animation-delay:0s;}
+  .shape-circle{width:60px;height:60px;background:var(--blue);border-radius:50%;top:70%;left:8%;animation-delay:1s;}
+  .shape-rect{width:50px;height:50px;background:var(--pink);border-radius:8px;bottom:15%;right:12%;animation-delay:2s;transform:rotate(15deg);}
+  .shape-dots{font-size:2rem;bottom:20%;left:15%;animation-delay:0.5s;border:none;}
+
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-15px) rotate(5deg);}}
+  @keyframes pop{0%{transform:scale(0.5);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  @keyframes slideUp{0%{transform:translateY(30px);opacity:0;}100%{transform:translateY(0);opacity:1;}}
+
+  section{padding:80px 20px;}
+  .section-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;text-align:center;margin-bottom:50px;position:relative;display:inline-block;left:50%;transform:translateX(-50%);}
+  .section-title span{background:var(--yellow);border:3px solid var(--black);padding:4px 16px;border-radius:8px;}
+
+  /* ABOUT */
+  .about{background:var(--cream);}
+  .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;max-width:1000px;margin:0 auto;}
+  .about-card{background:white;border:3px solid var(--black);border-radius:20px;padding:30px;box-shadow:6px 6px 0 var(--black);transition:transform 0.15s,box-shadow 0.15s;}
+  .about-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--black);}
+  .about-card:nth-child(1){border-top:6px solid var(--purple);}
+  .about-card:nth-child(2){border-top:6px solid var(--pink);}
+  .about-card:nth-child(3){border-top:6px solid var(--blue);}
+  .about-card:nth-child(4){border-top:6px solid var(--green);}
+  .card-icon{font-size:2.5rem;margin-bottom:14px;}
+  .card-title{font-size:1.2rem;font-weight:900;margin-bottom:8px;}
+  .card-text{font-size:0.95rem;line-height:1.7;color:#444;}
+
+  /* PERSONAS */
+  .personas{background:var(--black);}
+  .personas .section-title{color:white;}
+  .personas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin:0 auto;}
+  .persona-card{background:var(--white);border:3px solid var(--white);border-radius:20px;padding:28px;box-shadow:5px 5px 0 rgba(255,255,255,0.3);text-align:center;transition:transform 0.15s,box-shadow 0.15s;}
+  .persona-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 rgba(255,255,255,0.3);}
+  .persona-card:nth-child(1){border-top:6px solid var(--pink);}
+  .persona-card:nth-child(2){border-top:6px solid var(--blue);}
+  .persona-card:nth-child(3){border-top:6px solid var(--yellow);}
+  .persona-card:nth-child(4){border-top:6px solid var(--green);}
+  .persona-emoji{font-size:3rem;margin-bottom:10px;}
+  .persona-name{font-size:1.1rem;font-weight:900;color:var(--black);margin-bottom:6px;}
+  .persona-ar{font-size:0.9rem;color:#666;font-weight:700;}
+
+  /* TOOLS */
+  .tools{background:var(--purple);}
+  .tools .section-title{color:white;}
+  .tools-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:900px;margin:0 auto;}
+  .tool-chip{display:flex;align-items:center;gap:12px;padding:16px 28px;border-radius:50px;border:3px solid white;font-weight:900;font-size:1rem;color:white;box-shadow:4px 4px 0 rgba(255,255,255,0.3);transition:transform 0.15s;cursor:default;background:rgba(255,255,255,0.15);}
+  .tool-chip:hover{transform:translate(-2px,-2px);}
+  .tool-icon{font-size:1.5rem;}
+
+  /* CTA */
+  .cta{background:var(--pink);text-align:center;padding:100px 20px;position:relative;overflow:hidden;}
+  .cta::before{content:'👑';font-size:10rem;position:absolute;top:-30px;left:-20px;opacity:0.1;}
+  .cta h2{font-size:clamp(2rem,6vw,4rem);font-weight:900;color:white;text-shadow:3px 3px 0 var(--black);margin-bottom:20px;}
+  .cta p{font-size:1.2rem;color:white;margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto;}
+
+  footer{background:var(--black);color:white;text-align:center;padding:30px 20px;font-size:0.95rem;font-weight:700;}
+  footer span{color:var(--yellow);}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>TechPersona Lite</h1>
-        <p>منصة تفاعلية تساعدكِ على اكتشاف شخصيتك التقنية وتحديد المسار الدراسي والمهني الأنسب لكِ في مجال الحاسب.</p>
-        <form action="/index" method="POST">
-            <input type="text" name="username" placeholder="أدخلي اسمك" required
-           style="padding: 10px; font-size: 16px; width: 80%; margin-bottom: 20px; border-radius: 6px; border: 1px solid #ccc;">
-        <br>
-        </form>
 
-        <a href="/index" class="button">ابدئي الاختبار</a>
-    </div>
+<!-- HAMBURGER -->
+<button class="hamburger" onclick="openSidebar()">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  <div class="sidebar-logo">🔍 TechPersona <span>Lite</span></div>
+
+  <a href="/index" class="sidebar-link quiz">🚀 بدء الاختبار</a>
+  <div class="sidebar-divider"></div>
+
+  {% if session.get('username') %}
+    <div class="user-tag">👋 مرحباً {{ session['username'] }}</div>
+    <a href="/logout" class="sidebar-link logout">🚪 تسجيل الخروج</a>
+  {% else %}
+    <a href="/login"    class="sidebar-link login">👤 تسجيل الدخول</a>
+    <a href="/register" class="sidebar-link reg">✨ إنشاء حساب</a>
+  {% endif %}
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="shape shape-star">✦</div>
+  <div class="shape shape-circle"></div>
+  <div class="shape shape-rect"></div>
+  <div class="shape shape-dots">• • •</div>
+  <div class="hero-badge">👩‍💻 اكتشفي شخصيتك التقنية</div>
+  <h1>TechPersona<br>Lite 👑</h1>
+  <p>منصة تفاعلية تساعدكِ على اكتشاف شخصيتك التقنية وتحديد المسار الدراسي والمهني الأنسب لكِ في مجال الحاسب 🚀</p>
+  <a href="/login" class="hero-btn">✨ ابدئي الاختبار الآن</a>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div style="text-align:center;"><div class="section-title"><span>🎯 ما هو TechPersona؟</span></div></div>
+  <div class="about-grid">
+    <div class="about-card"><div class="card-icon">🧠</div><div class="card-title">اكتشفي ميولك</div><div class="card-text">نحلل إجاباتك ونحوّل ميولك إلى شخصية تقنية واضحة ومفهومة</div></div>
+    <div class="about-card"><div class="card-icon">🗺️</div><div class="card-title">مسار مهني واضح</div><div class="card-text">نقترح عليكِ مسارًا دراسيًا ومهنيًا مناسبًا لشخصيتك داخل تخصص الحاسب</div></div>
+    <div class="about-card"><div class="card-icon">⚡</div><div class="card-title">نتيجة فورية</div><div class="card-text">أجيبي على 5 أسئلة فقط واحصلي على نتيجتك الشخصية فورًا</div></div>
+    <div class="about-card"><div class="card-icon">🌟</div><div class="card-title">توجيه مهني</div><div class="card-text">نعطيكِ قائمة مهارات محددة ورسالة تحفيزية تناسب شخصيتك التقنية</div></div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section class="personas">
+  <div style="text-align:center;"><div class="section-title"><span>👑 الشخصيات التقنية الأربع</span></div></div>
+  <div class="personas-grid">
+    <div class="persona-card"><div class="persona-emoji">🖤</div><div class="persona-name">The Hacker</div><div class="persona-ar">صائدة الثغرات</div></div>
+    <div class="persona-card"><div class="persona-emoji">📊</div><div class="persona-name">The Analyst</div><div class="persona-ar">محللة البيانات</div></div>
+    <div class="persona-card"><div class="persona-emoji">🎨</div><div class="persona-name">The Designer</div><div class="persona-ar">المصممة الإبداعية</div></div>
+    <div class="persona-card"><div class="persona-emoji">🏗️</div><div class="persona-name">The Architect</div><div class="persona-ar">مهندسة الأنظمة</div></div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools">
+  <div style="text-align:center;"><div class="section-title"><span>🛠️ التقنيات المستخدمة</span></div></div>
+  <div class="tools-grid">
+    <div class="tool-chip"><span class="tool-icon">🐍</span><span>Python</span></div>
+    <div class="tool-chip"><span class="tool-icon">⚗️</span><span>Flask Framework</span></div>
+    <div class="tool-chip"><span class="tool-icon">🎨</span><span>HTML / CSS</span></div>
+    <div class="tool-chip"><span class="tool-icon">🤖</span><span>Rule-Based AI</span></div>
+    <div class="tool-chip"><span class="tool-icon">🔐</span><span>Session Auth</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>جاهزة تكتشفين<br>شخصيتك التقنية؟ 🌟</h2>
+  <p>أجيبي على 5 أسئلة فقط واكتشفي وين تنتمين داخل عالم التقنية ✨</p>
+  <a href="/login" class="hero-btn" style="background:var(--yellow);font-size:1.2rem;padding:18px 48px;">🚀 ابدئي الآن</a>
+</section>
+
+<footer>
+  صُنع بـ <span>💜</span> لطالبات علوم الحاسب &nbsp;|&nbsp; <span>TechPersona Lite 👑</span>
+</footer>
+
+<script>
+  function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
+  function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+</script>
 </body>
 </html>
